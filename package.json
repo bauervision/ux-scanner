@@ -1,0 +1,43 @@
+{
+  "name": "ux-scanner",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 5901",
+    "dev:test": "next dev -H 127.0.0.1 -p 5902",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p 5901",
+    "start:test": "next start -H 127.0.0.1 -p 5902",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "verify": "pnpm run lint && pnpm run typecheck && pnpm run format:check && pnpm run build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@google/genai": "^1.45.0",
+    "lucide-react": "^1.61.0",
+    "next": "16.4.5",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^24.12.0",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.5",
+    "prettier": "^3.9.10",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "^4.1.0"
+  },
+  "packageManager": "pnpm@11.10.0",
+  "prettier": {
+    "printWidth": 100
+  }
+}
