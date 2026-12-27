@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CheckCircle2, FolderCog, KeyRound, Save, ShieldCheck } from "lucide-react";
+import { GEMINI_MODEL_PRESETS, normalizeGeminiModel } from "@/lib/domain/models";
 import type { ProviderStatus, ResearchFocus, WorkspaceSettings } from "@/lib/domain/types";
 import { InlineConfirmButton } from "@/components/ui/inline-confirm-button";
 
@@ -17,7 +18,7 @@ interface SettingsViewProps {
   }) => Promise<void>;
 }
 
-const MODEL_PRESETS = ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash"];
+const MODEL_PRESETS = GEMINI_MODEL_PRESETS;
 
 export function SettingsView({ settings, providerStatus, onSaveSettings }: SettingsViewProps) {
   const [geminiKeyInput, setGeminiKeyInput] = useState("");
@@ -36,7 +37,7 @@ export function SettingsView({ settings, providerStatus, onSaveSettings }: Setti
     setSavedNotice(null);
     try {
       await onSaveSettings({
-        geminiModel: geminiModel.trim() || "gemini-2.5-flash",
+        geminiModel: normalizeGeminiModel(geminiModel),
         sandboxRootDir: sandboxRootDir.trim() || "C:\\dev\\ux-sandboxes",
         defaultFocus,
         ...(geminiKeyInput.trim() ? { geminiApiKey: geminiKeyInput.trim() } : {}),

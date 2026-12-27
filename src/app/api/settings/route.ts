@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { normalizeGeminiModel } from "@/lib/domain/models";
 import { researchFocusSchema } from "@/lib/domain/types";
 import { getProviderStatus, saveLocalSecrets } from "@/server/config/providers";
 import { mutateWorkspace } from "@/server/store/db";
@@ -30,7 +31,9 @@ export async function PATCH(request: Request) {
   }
 
   const { workspace } = mutateWorkspace((draft) => {
-    if (parsed.data.geminiModel !== undefined) draft.settings.geminiModel = parsed.data.geminiModel;
+    if (parsed.data.geminiModel !== undefined) {
+      draft.settings.geminiModel = normalizeGeminiModel(parsed.data.geminiModel);
+    }
     if (parsed.data.sandboxRootDir !== undefined) {
       draft.settings.sandboxRootDir = parsed.data.sandboxRootDir;
     }

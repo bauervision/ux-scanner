@@ -2,6 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { DEFAULT_GEMINI_MODEL, normalizeGeminiModel } from "@/lib/domain/models";
 import { askBattleHardenedUx } from "@/server/ai/qa-engine";
 import { runUxResearchCycle } from "@/server/ai/research-engine";
 import { generateInteractiveSandbox } from "@/server/ai/sandbox-engine";
@@ -88,5 +89,18 @@ describe("UX Scanner local store, offline AI engines, and local project scaffold
     expect(result.filesWritten).toContain("package.json");
     expect(result.filesWritten).toContain("src/App.tsx");
     expect(fs.existsSync(path.join(result.projectDir, "UX-BRIEF.md"))).toBe(true);
+  });
+
+  it("auto-migrates deprecated gemini-2.5-flash to gemini-3.5-flash-lite", () => {
+    expect(normalizeGeminiModel("gemini-2.5-flash")).toBe(DEFAULT_GEMINI_MODEL);
+    expect(normalizeGeminiModel("models/gemini-2.5-flash")).toBe(DEFAULT_GEMINI_MODEL);
+    expect(normalizeGeminiModel("gemini-3.5-pro")).toBe("gemini-3.5-pro");
+
+    const ws = loadWorkspace();
+    ws.settings.geminiModel = "gemini-2.5-flash";
+    fs.writeFileSync(path.join(tempDataDir, "workspace.json"), JSON.stringify(ws), "utf8");
+
+    const migrated = loadWorkspace();
+    expect(migrated.settings.geminiModel).toBe(DEFAULT_GEMINI_MODEL);
   });
 });

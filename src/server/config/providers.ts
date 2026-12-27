@@ -2,6 +2,7 @@ import "server-only";
 
 import fs from "node:fs";
 import path from "node:path";
+import { normalizeGeminiModel } from "@/lib/domain/models";
 import type { ProviderStatus } from "@/lib/domain/types";
 
 interface LocalSecrets {
@@ -84,8 +85,9 @@ export function resolveProviderCredentials(settingsModel?: string): {
   const tavilyApiKey = envTavily || local.tavilyApiKey || undefined;
   const tavilySource = envTavily ? "env" : local.tavilyApiKey ? "local" : "none";
 
-  const geminiModel =
-    settingsModel?.trim() || process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
+  const geminiModel = normalizeGeminiModel(
+    settingsModel?.trim() || process.env.GEMINI_MODEL?.trim(),
+  );
 
   return {
     geminiApiKey,

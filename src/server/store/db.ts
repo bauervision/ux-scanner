@@ -2,6 +2,7 @@ import "server-only";
 
 import fs from "node:fs";
 import path from "node:path";
+import { normalizeGeminiModel } from "@/lib/domain/models";
 import { createSeedWorkspace } from "@/lib/domain/seed";
 import { workspaceDataSchema, type WorkspaceData } from "@/lib/domain/types";
 import { getDataDir } from "@/server/config/providers";
@@ -34,6 +35,11 @@ export function loadWorkspace(): WorkspaceData {
     const parsed = JSON.parse(raw) as unknown;
     const validated = workspaceDataSchema.safeParse(parsed);
     if (validated.success) {
+      const normalizedModel = normalizeGeminiModel(validated.data.settings.geminiModel);
+      if (normalizedModel !== validated.data.settings.geminiModel) {
+        validated.data.settings.geminiModel = normalizedModel;
+        writeWorkspaceAtomic(validated.data);
+      }
       return validated.data;
     }
   } catch {

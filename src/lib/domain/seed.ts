@@ -1,4 +1,5 @@
 import { buildPatternAgentBrief } from "./brief";
+import { DEFAULT_GEMINI_MODEL } from "./models";
 import {
   SANDBOX_AI_INTENT_PREVIEW_HTML,
   SANDBOX_COMMAND_PALETTE_HTML,
@@ -757,7 +758,7 @@ export function createSeedWorkspace(sandboxRootDir = "C:\\dev\\ux-sandboxes"): W
     qaThreads,
     sandboxes,
     settings: {
-      geminiModel: "gemini-2.5-flash",
+      geminiModel: DEFAULT_GEMINI_MODEL,
       sandboxRootDir,
       defaultFocus: "both",
     },
